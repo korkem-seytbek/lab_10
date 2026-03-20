@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main, master] # Сработает для любой из этих веток
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: task2/package-lock.json
+
+      - name: Install and Run Tests
+        run: |
+          cd task2
+          npm ci
+          npm test -- --coverage
